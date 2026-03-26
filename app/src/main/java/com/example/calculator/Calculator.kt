@@ -1,6 +1,8 @@
 package com.example.calculator
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,6 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+
 @Composable
 fun Calculator(
     modifier: Modifier = Modifier,
@@ -27,6 +30,7 @@ fun Calculator(
     state : CalculatorState,
     buttonSpacing: Dp = 8.dp,
 ){
+    val scrollState = rememberScrollState()
     Box(modifier = modifier){
         Column(modifier = Modifier
             .fillMaxWidth()
@@ -34,18 +38,25 @@ fun Calculator(
             verticalArrangement = Arrangement.spacedBy(buttonSpacing)
 
         ) {
-            Text(
-                text = state.number1 + (state.operation?.symbol?: "")+ state.number2,
-                textAlign = TextAlign.End,
-                fontSize = 60.sp,
-                fontWeight = FontWeight.Light,
-                color = Color.Gray,
-                maxLines = 2,
-
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 32.dp),
-            )
+                    .horizontalScroll(scrollState),
+                horizontalArrangement = Arrangement.End
+            ) {
+                Text(
+                    text = state.number1 + (state.operation?.symbol?: "")+ state.number2,
+                    textAlign = TextAlign.End,
+                    fontSize = 70.sp,
+                    fontWeight = FontWeight.Light,
+                    color = Color.Black,
+
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp, bottom = 40.dp),
+                )
+            }
+
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -57,7 +68,7 @@ fun Calculator(
                         .aspectRatio(2f)
                         .weight(2f),
                     onClick = {
-                        onAction (CalculatorActions.Clear)
+                        onAction(CalculatorActions.Clear)
                     }
                 )
 
@@ -67,7 +78,7 @@ fun Calculator(
                         .aspectRatio(1f)
                         .weight(1f),
                     onClick = {
-                        onAction (CalculatorActions.Delete)
+                        onAction(CalculatorActions.Delete)
                     }
                 )
 
@@ -77,7 +88,7 @@ fun Calculator(
                         .aspectRatio(1f)
                         .weight(1f),
                     onClick = {
-                        onAction (CalculatorActions.Operation(CalculatorOperations.Division))
+                        onAction(CalculatorActions.Operation(CalculatorOperations.Division))
                     }
                 )
             }
@@ -255,3 +266,5 @@ fun Calculator(
         }
     }
 }
+
+

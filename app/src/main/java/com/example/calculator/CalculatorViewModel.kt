@@ -44,8 +44,15 @@ class CalculatorViewModel: ViewModel() {
 
                 else -> {return}
             }
+
+            val formattedResult = if (result % 1 == 0.0) {
+                result.toInt().toString()
+            } else {
+                result.toString()
+            }
+
             state = state.copy(
-                number1 = result.toString().take(8),
+                number1 = formattedResult.take(8),
                 number2 = "",
                 operation = null
             )
@@ -102,6 +109,6 @@ class CalculatorViewModel: ViewModel() {
         }
     }
     companion object {
-        private const val MAX_NUM_LENGTH = 8
+        private const val MAX_NUM_LENGTH = 12
     }
 }

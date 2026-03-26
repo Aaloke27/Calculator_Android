@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.runtime)
     val lifecycle_version = "2.10.0"
     val arch_version = "2.2.0"
 
